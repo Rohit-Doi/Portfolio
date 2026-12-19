@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { motion } from "motion/react";
 import { assetUrl } from "../utils/assetUrl";
 
@@ -13,13 +14,24 @@ const ProjectDetails = ({
 }) => {
   const hasLinks = Boolean(href) || Boolean(liveHref);
 
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e) => e.key === "Escape" && closeModal();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [closeModal]);
+
   return (
     <motion.div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
       onClick={closeModal}
     >
       <motion.div
-        className="relative max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-l from-midnight to-navy shadow-2xl"
+        className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-l from-midnight to-navy shadow-2xl"
         initial={{ opacity: 0, scale: 0.5 }}
         animate={{ opacity: 1, scale: 1 }}
         onClick={(e) => e.stopPropagation()}
@@ -31,8 +43,9 @@ const ProjectDetails = ({
         >
           <img src={assetUrl("assets/close.svg")} className="h-6 w-6" alt="Close" />
         </button>
-        {image ? <img src={image} alt={title} className="w-full rounded-t-2xl" /> : null}
-        <motion.div className="max-h-[70vh] overflow-y-auto p-5">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        {image ? <img src={image} alt={title} className="max-h-[45vh] w-full rounded-t-2xl object-cover object-top" /> : null}
+        <motion.div className="p-5">
           <h5 className="mb-2 text-2xl font-bold text-white">{title}</h5>
           <p className="mb-3 font-normal text-neutral-400">{description}</p>
           {(subDescription || []).map((subDesc, index) => (
@@ -43,12 +56,9 @@ const ProjectDetails = ({
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
             <div className="flex gap-3">
               {tags.map((tag) => (
-                <img
-                  key={tag.id}
-                  src={tag.path}
-                  alt={tag.name}
-                  className="size-10 rounded-lg hover-animation"
-                />
+                <span key={tag.id} title={tag.name} className="flex size-10 items-center justify-center rounded-lg bg-white/90 p-1.5 hover-animation">
+                  <img src={tag.path} alt={tag.name} className="max-h-full max-w-full object-contain" />
+                </span>
               ))}
             </div>
             <div className="flex flex-wrap items-center justify-end gap-3">
@@ -80,6 +90,7 @@ const ProjectDetails = ({
             </div>
           </div>
         </motion.div>
+        </div>
       </motion.div>
     </motion.div>
   );

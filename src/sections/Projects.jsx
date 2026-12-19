@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import ProjectCard from "../components/ProjectCard";
 import ProjectDetails from "../components/ProjectDetails";
 import { myProjects } from "../constants";
@@ -8,6 +8,7 @@ const FILTERS = ["All", "AI/ML", "Full-stack", "Hackathon"];
 const Projects = () => {
   const [filter, setFilter] = useState("All");
   const [openProject, setOpenProject] = useState(null);
+  const closeProject = useCallback(() => setOpenProject(null), []);
 
   const visible = myProjects.filter((p) => filter === "All" || (p.categories || []).includes(filter));
 
@@ -43,7 +44,7 @@ const Projects = () => {
 
       {visible.length === 0 && <p className="mt-10 text-neutral-400">No projects in this category yet.</p>}
 
-      {openProject && <ProjectDetails {...openProject} closeModal={() => setOpenProject(null)} />}
+      {openProject && <ProjectDetails {...openProject} closeModal={closeProject} />}
     </section>
   );
 };
