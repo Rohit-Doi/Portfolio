@@ -10,7 +10,7 @@ const stats = [
 ];
 
 const Stats = () => (
-  <section aria-label="Highlights" className="c-space -mt-6 md:-mt-10">
+  <section aria-label="Highlights" className="relative z-10 c-space mt-12 md:mt-16">
     <motion.ul
       className="grid grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-gradient-to-br from-midnight to-navy/80 p-4 shadow-xl sm:grid-cols-3 md:grid-cols-5 md:p-6"
       initial={{ opacity: 0, y: 30 }}

@@ -1,6 +1,6 @@
 import { assetUrl } from "../utils/assetUrl";
 
-const FeaturedProject = ({ project, onOpen }) => {
+const ProjectCard = ({ project, onOpen }) => {
   const { title, description, image, tags, href, liveHref, metric, metricLabel, categories = [] } = project;
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-midnight to-navy/80 shadow-xl transition-transform duration-300 hover:-translate-y-1 hover:border-royal/50">
@@ -25,7 +25,9 @@ const FeaturedProject = ({ project, onOpen }) => {
         <p className="mt-2 line-clamp-3 text-sm text-neutral-400">{description}</p>
         <div className="mt-4 flex items-center gap-2">
           {tags.map((tag) => (
-            <img key={tag.id} src={tag.path} alt={tag.name} title={tag.name} className="size-7 rounded-md object-contain" />
+            <span key={tag.id} title={tag.name} className="flex size-8 items-center justify-center rounded-md bg-white/90 p-1">
+              <img src={tag.path} alt={tag.name} className="max-h-full max-w-full object-contain" />
+            </span>
           ))}
         </div>
         <div className="mt-auto flex items-center gap-4 pt-5 text-sm font-medium">
@@ -40,10 +42,11 @@ const FeaturedProject = ({ project, onOpen }) => {
               GitHub <img src={assetUrl("assets/arrow-up.svg")} className="size-3.5" alt="" />
             </a>
           ) : null}
+          {!href && !liveHref ? <span className="text-neutral-500">In progress</span> : null}
         </div>
       </div>
     </article>
   );
 };
 
-export default FeaturedProject;
+export default ProjectCard;
