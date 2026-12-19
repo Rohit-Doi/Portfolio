@@ -12,9 +12,9 @@ A modern, animated developer portfolio built with React, Three.js, Tailwind CSS,
 - [Projects](#projects)
 - [Education & Experience](#education--experience)
 - [Skills](#skills)
-- [Achievements & Certificates](#achievements--certificates)
+- [Achievements](#achievements)
+- [Certifications](#certifications)
 - [Contact](#contact)
-- 
 
 ---
 
@@ -31,9 +31,20 @@ This portfolio prototype is designed to highlight projects, experience, certific
 - 🔥 Immersive 3D visuals powered by **React Three Fiber** and **Three.js**
 - ✨ Smooth animations with **motion/react** and **Framer Motion**
 - 🎨 Responsive layout styled with **Tailwind CSS**
-- 🧳 Portfolio sections for About, Projects, Experience, Certifications, Guestbook, and Contact
-- 💬 Guestbook backend support with **Python** and **FastAPI**
+- 🧳 Portfolio sections for About, Projects, Experience, Skills, Certifications, and Contact
+- 🐍 Playable Snake game in the About section
+- 💬 Guestbook component (`src/sections/GuestBook.jsx`), not mounted on the page by default
+- 🛰 Optional guestbook backend with **Python** and **FastAPI**
 - 🚀 Fast local development with **Vite**
+
+---
+
+## 🧪 Featured Projects
+
+- **AURA — Hyper-Personalized Landing Page Generator Agent** (NetElixir AIgnition 2.0): [GitHub](https://github.com/Rohit-Doi/HPLPG.git)
+- **PRAMĀṆA — Privacy-aware Enterprise Knowledge Intelligence**: [GitHub](https://github.com/Rohit-Doi/PRAMANA----Privacy-aware-enterprise-knowledge-intelligence..git)
+- **Probabilistic Revenue Forecasting for E-commerce Marketing** (AIgnition 3.0): [GitHub](https://github.com/Rohit-Doi/AiIgnition-3.0-Probabilistic-Revenue-Forecasting-for-E-commerce-Marketing.git)
+- Skill Match, Passenger Counting in Transport System, Layout Analysis – Meitei Mayek Script
 
 ---
 
@@ -69,7 +80,7 @@ This portfolio prototype is designed to highlight projects, experience, certific
 ├── src/                    # React application source code
 │   ├── components/
 │   ├── constants/
-│   ├── lib/
+│   ├── utils/
 │   ├── sections/
 │   ├── App.jsx
 │   ├── index.css
@@ -86,7 +97,7 @@ This portfolio prototype is designed to highlight projects, experience, certific
 1. Clone the repository
 ```bash
 git clone <your-repo-url>
-cd PortfolioPrototype
+cd Portfolio
 ```
 2. Install dependencies
 ```bash
@@ -100,7 +111,7 @@ npm run dev
 
 ### Optional: Run the guestbook backend
 
-If you want to run the guestbook API, set up the Python backend in `guestbook_backend/` and start it with:
+If you want to run the guestbook API, create a virtual environment named `venv` in the repo root, run `pip install -r guestbook_backend/requirements.txt`, then start it with:
 ```bash
 npm run guestbook-api
 ```

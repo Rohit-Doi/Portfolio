@@ -107,10 +107,10 @@ export default function SnakeGame() {
       className="rounded-2xl shadow-xl border border-white/10 flex flex-col items-center justify-center"
       style={{
         background: COLORS.background,
-        width: 480,
-        height: 600,
-        minWidth: 400,
+        width: "100%",
+        maxWidth: 480,
         minHeight: 400,
+        padding: "24px 0",
         position: "relative",
       }}
     >
@@ -136,8 +136,9 @@ export default function SnakeGame() {
           display: "grid",
           gridTemplateRows: `repeat(${BOARD_SIZE}, 1fr)`,
           gridTemplateColumns: `repeat(${BOARD_SIZE}, 1fr)`,
-          width: 440,
-          height: 440,
+          width: "calc(100% - 40px)",
+          maxWidth: 440,
+          aspectRatio: "1 / 1",
           background: COLORS.background,
           border: `2px solid ${COLORS.border}`,
           boxShadow: "0 0 0 4px #282b4b",

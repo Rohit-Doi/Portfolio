@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { assetUrl } from "../utils/assetUrl";
 const CopyEmailButton = () => {
   const [copied, setCopied] = useState(false);
-  const email = "Your Email Address";
+  const email = "rohitkamatam123@gmail.com";
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(email);

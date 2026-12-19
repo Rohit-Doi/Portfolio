@@ -9,3 +9,7 @@ guestbook_backend/venv
 guestbook_backend/__pycache__
 guestbook_backend/*.db
 guestbook_backend/drawings
+
+venv
+/guestbook.db
+*.db

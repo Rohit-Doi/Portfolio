@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { ReactSketchCanvas } from "react-sketch-canvas";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 const LOCAL_STORAGE_KEY = "portfolio_guestbook_local";
 const DAY_MS = 24 * 60 * 60 * 1000;

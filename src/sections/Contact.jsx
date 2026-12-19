@@ -2,7 +2,7 @@ import { useState } from "react";
 import Alert from "../components/Alert";
 import { Particles } from "../components/Particles";
 
-const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL || "rohitkamatam@email.com";
+const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL || "rohitkamatam123@gmail.com";
 
 function buildMailtoHref({ name, email, message }) {
   const subject = `Portfolio contact from ${name}`;

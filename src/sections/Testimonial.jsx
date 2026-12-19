@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { assetUrl } from "../utils/assetUrl";
 
 const skillLogoMap = {
@@ -6,6 +6,8 @@ const skillLogoMap = {
   CSS: "css3.svg",
   JavaScript: "javascript.svg",
   React: "react.svg",
+  "Next.js": "Nextjs-logo.svg.png",
+  FastAPI: "FastAPI_logo.svg.png",
   "Tailwind CSS": "tailwindcss.svg",
   Git: "git.svg",
   "VS Code": "visualstudiocode.svg",
@@ -17,31 +19,32 @@ const skillLogoMap = {
   Docker: "docker-xqo7wujxqilykvirnqyj59.webp",
   Figma: "Figma-logo.svg.png",
   Canva: "Canva_Logo.svg.png",
+  NLP: "huggingface_logo-noborder.svg",
 };
 
 const skillsData = [
   {
     icon: "💻",
-    title: "Frontend",
-    skills: ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS"],
+    title: "Languages",
+    skills: ["Python", "C", "JAVA", "JavaScript", "SQL"],
     color: "from-indigo to-storm",
   },
   {
-    icon: "⚙️",
-    title: "Backend",
-    skills: ["C", "Python", "JAVA", "SQL", "MongoDB"],
+    icon: "🤖",
+    title: "AI / ML",
+    skills: ["NLP", "LightGBM", "Computer Vision", "YOLOv8", "Detectron2"],
+    color: "from-indigo to-storm",
+  },
+  {
+    icon: "🌐",
+    title: "Web & Backend",
+    skills: ["HTML", "CSS", "React", "Next.js", "FastAPI", "Tailwind CSS"],
     color: "from-indigo to-storm",
   },
   {
     icon: "🛠️",
-    title: "DevOps & Tools",
-    skills: ["Docker", "Git", "VS Code"],
-    color: "from-indigo to-storm",
-  },
-  {
-    icon: "🎨",
-    title: "Design & UX",
-    skills: ["Figma", "Canva"],
+    title: "Data, DevOps & Design",
+    skills: ["MongoDB", "Docker", "Git", "VS Code", "Figma", "Canva"],
     color: "from-indigo to-storm",
   },
 ];

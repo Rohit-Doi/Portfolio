@@ -1,19 +1,14 @@
-import { useRef } from "react";
-import Card from "../components/Card";
 import { assetUrl } from "../utils/assetUrl";
-import { Globe } from "../components/globe";
-import CopyEmailButton from "../components/CopyEmailButton";
 import { Frameworks } from "../components/Frameworks";
 import SnakeGame from "../components/SnakeGame";
 
 const About = () => {
-  const grid2Container = useRef();
   return (
     <section className="c-space section-spacing" id="about">
       <h2 className="text-heading">About Me</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12 items-stretch">
         {/* Left: Bio */}
-        <div className="flex flex-col justify-end min-w-[420px] max-w-[600px] w-full">
+        <div className="flex flex-col justify-end min-w-0 max-w-[600px] w-full">
           {/* Grid 1 */}
           <div className="flex items-end grid-default-color grid-1">
             <img
@@ -48,12 +43,12 @@ const About = () => {
                 A quick learner with a knack for multitasking, showcasing my ability to blend ML skills with creativity effectively.
               </p>
             </div>
-            <div className="absolute inset-x-0 pointer-evets-none -bottom-4 h-1/2 sm:h-1/3 bg-gradient-to-t from-indigo" />
+            <div className="absolute inset-x-0 pointer-events-none -bottom-4 h-1/2 sm:h-1/3 bg-gradient-to-t from-indigo" />
           </div>
           {/* Grid 5 */}
           <div className="grid-default-color grid-5 mt-8">
             <div className="z-10 w-[50%]">
-              <p className="headText">
+              <p className="headtext">
                 <a href="#skills" className="hover:underline focus:underline transition-colors text-royal">
                   Tech Stack
                 </a>
@@ -69,7 +64,7 @@ const About = () => {
           </div>
         </div>
         {/* Right: Snake Game */}
-        <div className="flex items-center justify-center min-h-[500px] min-w-[420px] max-w-[600px] w-full">
+        <div className="flex items-center justify-center min-h-[500px] min-w-0 max-w-[600px] w-full">
           <SnakeGame />
         </div>
       </div>

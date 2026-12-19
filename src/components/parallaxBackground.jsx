@@ -15,7 +15,7 @@ const ParallaxBackground = () => {
         <motion.div
           className="absolute inset-0 -z-50 h-screen w-full"
           style={{
-            backgroundImage: `url(${assetUrl("assets/sky2.jpg")})`,
+            backgroundImage: `url(${assetUrl("assets/sky2.png")})`,
             backgroundPosition: "bottom",
             backgroundSize: "cover",
           }}
